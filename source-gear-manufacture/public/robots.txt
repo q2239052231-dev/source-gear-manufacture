@@ -1,0 +1,29 @@
+# 所有搜索引擎爬虫通用规则
+User-agent: *
+
+# 允许抓取网站所有核心内容
+Allow: /
+
+# 禁止抓取后台管理页面
+Disallow: /admin/
+# 禁止抓取API接口
+Disallow: /api/
+
+# 优化：简化静态资源禁止规则，覆盖所有层级的JS/CSS/图片
+Disallow: /static/*.js
+Disallow: /static/*.css
+Disallow: /static/*.png
+Disallow: /static/*.jpg
+Disallow: /static/*.jpeg
+Disallow: /static/*.gif
+
+# 新增：控制爬虫抓取频率（单位：秒），避免服务器压力
+Crawl-delay: 2
+
+# 网站地图位置（确保该地址能正常访问）
+Sitemap: https://www.wcgears.cn/sitemap.xml
+
+# 单独针对百度爬虫的优化（可选，提升抓取优先级）
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 1
